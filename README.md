@@ -40,10 +40,42 @@ forms, and serif + grotesque type. See [`design/tokens.css`](design/tokens.css).
 | [`docs/data-model.md`](docs/data-model.md) | Entities and relationships |
 | [`design/tokens.css`](design/tokens.css) | Colour, type, spacing, and motion tokens |
 
+## Run the prototype
+
+The app is a self-contained React prototype (React + Babel are **vendored** in
+`vendor/`, so it needs no CDN and no build step). Because the screens load as
+`text/babel` modules, it must be served over HTTP — opening `index.html` from
+`file://` won't work.
+
+```bash
+# from the repo root
+python3 -m http.server 8000
+# then open http://localhost:8000
+```
+
+Or deploy it as a static site (GitHub Pages, Netlify, Vercel) — no build
+required.
+
+### What's in the app
+
+| Path | Role |
+|---|---|
+| `index.html` | Entry — foundations/tokens, the red loading page, script loads |
+| `fonts/AlanYau.ttf` | The real Alan Yau counting-rod typeface (identity numerals) |
+| `app/data.js` | London seed content — restaurants, curators, lists, dishes |
+| `app/ios-frame.jsx` | iOS device frame (bezel, status bar, home indicator) |
+| `app/screens.jsx` | Splash, Home, Search, Blackbook, Restaurant, List, Profile |
+| `app/app.jsx` | App shell + router |
+| `vendor/` | Vendored React, ReactDOM, Babel-standalone |
+
+The loading page and identity numerals (ratings, counts, stats) are set in the
+genuine Alan Yau counting-rod font; the rest follows the cream/ink/screen-print
+-red editorial system.
+
 ## Status
 
-Spec-of-record. A live prototype is being generated on Base44; app code will be
-committed here once exported.
+Working interactive prototype (Splash → Home → Search → Blackbook → Restaurant,
+with Like / Wishlist / Chowlist save flows).
 
 ## Origin
 

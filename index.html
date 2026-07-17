@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SoftChow — the curator's guide to eating well</title>
+<meta name="theme-color" content="#d62410">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SoftChow">
+
+<!-- Editorial serif + neutral grotesque (from the Alan Yau 108 foundations) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Spectral:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   SOFTCHOW — foundations
+   Paper + ink + a single screen-print red. Square. Flat.
+   Identity glyphs set in the real Alan Yau counting-rod face.
+   ============================================================ */
+
+/* The real Alan Yau counting-rod typeface — decorative / identity only. */
+@font-face {
+  font-family: "Alan Yau Rods";
+  src: url("fonts/AlanYau.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  --ink:        #141210;
+  --ink-soft:   #4b4640;
+  --ink-mute:   #8c857a;
+  --paper:      #f4f0e7;
+  --paper-2:    #ebe5d8;
+  --white:      #ffffff;
+  --red:        #d62410;
+  --red-deep:   #a81a0a;
+  --line:       #d9d2c4;
+  --overlay-red: rgba(214,36,16,.92);
+
+  --font-roman: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Spectral", Georgia, "Times New Roman", serif;
+  --font-rods:  "Alan Yau Rods", monospace;
+
+  --ease: cubic-bezier(.4,0,.1,1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  background: #cdc7ba;
+  background-image: radial-gradient(120% 90% at 50% 0%, #e4ded2 0%, #cdc7ba 60%, #bcb5a6 100%);
+  font-family: var(--font-serif);
+  -webkit-font-smoothing: antialiased;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  min-height: 100vh; gap: 22px; padding: 28px 16px;
+}
+
+/* ── Pre-mount loading page — EXACTLY as the reference: red field,
+      white counting-rod mark, wide-tracked wordmark ── */
+#sc-loading {
+  position: fixed; inset: 0; z-index: 9999; background: var(--red);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px;
+  transition: opacity .6s var(--ease);
+}
+#sc-loading.hide { opacity: 0; pointer-events: none; }
+#sc-loading .rods { font-family: var(--font-rods); font-size: 92px; color: #fff; line-height: 1; letter-spacing: .12em; }
+#sc-loading .wm { font-family: var(--font-roman); font-weight: 700; text-transform: uppercase; letter-spacing: .5em; font-size: 20px; color: #fff; padding-left: .5em; }
+#sc-loading .url { font-family: var(--font-roman); font-size: 11px; letter-spacing: .28em; text-transform: lowercase; color: rgba(255,255,255,.82); }
+#sc-loading .bar { position: absolute; bottom: 46px; font-family: var(--font-roman); font-size: 10px; letter-spacing: .3em; text-transform: uppercase; color: rgba(255,255,255,.7); }
+
+.sc-caption { font-family: var(--font-roman); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-soft); text-align: center; }
+.sc-caption .rods { font-family: var(--font-rods); font-size: 15px; color: var(--red); vertical-align: -1px; }
+.sc-device-scale { transform-origin: top center; flex: none; }
+
+/* ── Shared rod helper ── */
+.rods { font-family: var(--font-rods); line-height: 1; }
+
+/* ── App root (fills the iOS content area) ── */
+.sc-root { height: 100%; display: flex; flex-direction: column; background: var(--paper); color: var(--ink); position: relative; overflow: hidden; }
+
+.sc-screen { flex: 1; min-height: 0; display: flex; flex-direction: column; will-change: transform; }
+@media (prefers-reduced-motion: no-preference) {
+  .sc-screen.fwd  { animation: sc-in-fwd  .42s var(--ease); }
+  .sc-screen.back { animation: sc-in-back .42s var(--ease); }
+}
+@keyframes sc-in-fwd  { from { transform: translateX(24px); opacity: .6; } to { transform: none; opacity: 1; } }
+@keyframes sc-in-back { from { transform: translateX(-24px); opacity: .6; } to { transform: none; opacity: 1; } }
+
+/* ── Splash (in-app, tap to enter) — red field, rod mark ── */
+.sc-splash { position: relative; flex: 1; overflow: hidden; cursor: pointer; background: var(--red);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; }
+.sc-splash-rods { font-family: var(--font-rods); font-size: 84px; color: #fff; letter-spacing: .12em; }
+.sc-splash-wm { font-family: var(--font-roman); font-weight: 700; text-transform: uppercase; letter-spacing: .5em; font-size: 19px; color: #fff; padding-left: .5em; }
+.sc-splash-tag { font-family: var(--font-serif); font-style: italic; font-size: 16px; color: rgba(255,255,255,.9); }
+.sc-splash-hint { position: absolute; bottom: 42px; font-family: var(--font-roman); font-size: 10px; letter-spacing: .3em; text-transform: uppercase; color: rgba(255,255,255,.72); }
+
+/* ── Top bar ── */
+.sc-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 20px 12px; background: var(--paper); border-bottom: 1px solid var(--line); flex: none; }
+.sc-bar-wm { font-family: var(--font-roman); font-weight: 600; text-transform: uppercase; letter-spacing: .26em; font-size: 13px; color: var(--ink); background: none; border: 0; cursor: pointer; }
+.sc-bar-title { font-family: var(--font-roman); font-weight: 700; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--red); }
+.sc-bar-rods { font-family: var(--font-rods); font-size: 22px; color: var(--ink-soft); background: none; border: 0; cursor: pointer; }
+
+/* ── Scroll body ── */
+.sc-scroll { flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; padding-bottom: 20px; }
+.sc-head { padding: 24px 20px 16px; }
+.sc-kick { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; font-family: var(--font-roman); font-weight: 700; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--red); }
+.sc-kick .arrow { color: var(--ink-mute); }
+.sc-head h1 { font-family: var(--font-serif); font-weight: 300; font-size: 44px; line-height: 1; letter-spacing: -.01em; color: var(--ink); }
+
+/* ── Segmented tabs ── */
+.sc-tabs { display: flex; gap: 22px; padding: 0 20px 12px; border-bottom: 1px solid var(--line); }
+.sc-tabs button { background: none; border: 0; cursor: pointer; font-family: var(--font-roman); font-weight: 700; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--ink-mute); padding: 0 0 10px; position: relative; }
+.sc-tabs button.on { color: var(--ink); }
+.sc-tabs button.on::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--red); }
+
+/* ── Feed rows (following) ── */
+.sc-feed { display: flex; flex-direction: column; }
+.sc-feed-row { display: flex; gap: 14px; align-items: flex-start; padding: 18px 20px; border-bottom: 1px solid var(--line); text-align: left; background: none; border-left: 0; border-right: 0; border-top: 0; cursor: pointer; width: 100%; }
+.sc-feed-th { width: 56px; height: 56px; flex: none; background: var(--paper-2); overflow: hidden; }
+.sc-feed-th span { display: block; width: 100%; height: 100%; }
+.sc-feed-body { flex: 1; min-width: 0; }
+.sc-feed-act { display: block; font-family: var(--font-roman); font-weight: 700; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--red); margin-bottom: 5px; }
+.sc-feed-line { display: block; font-family: var(--font-serif); font-size: 17px; line-height: 1.3; color: var(--ink); }
+.sc-feed-line b { font-weight: 600; }
+.sc-feed-meta { display: block; font-family: var(--font-roman); font-size: 10px; letter-spacing: .06em; color: var(--ink-mute); margin-top: 6px; }
+
+/* ── Discover tiles (full-bleed, red reveal on tap) ── */
+.sc-tiles { display: flex; flex-direction: column; gap: 6px; padding: 6px; }
+.sc-tile { position: relative; height: 200px; overflow: hidden; display: block; width: 100%; border: 0; cursor: pointer; }
+.sc-tile-tag { position: absolute; left: 14px; top: 12px; z-index: 2; font-family: var(--font-roman); font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: rgba(255,255,255,.85); }
+.sc-tile-ov { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; background: rgba(20,18,16,.22); transition: background .35s var(--ease); }
+.sc-tile:hover .sc-tile-ov, .sc-tile:active .sc-tile-ov { background: var(--overlay-red); }
+.sc-tile-title { font-family: var(--font-roman); font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: #fff; font-size: 22px; text-align: center; padding: 0 18px; }
+.sc-tile-sub { font-family: var(--font-serif); font-style: italic; color: rgba(255,255,255,.9); font-size: 15px; }
+
+/* ── Search ── */
+.sc-tools { padding: 0 20px 14px; }
+.sc-search { position: relative; display: flex; align-items: center; }
+.sc-search-ic { position: absolute; left: 12px; font-size: 17px; color: var(--ink-mute); pointer-events: none; }
+.sc-search input { width: 100%; box-sizing: border-box; padding: 12px 30px 12px 34px; border: 1px solid var(--line); background: var(--white); font-family: var(--font-roman); font-size: 13px; letter-spacing: .01em; color: var(--ink); border-radius: 0; }
+.sc-search input:focus { outline: none; border-color: var(--ink); }
+.sc-search input::placeholder { color: var(--ink-mute); }
+.sc-search-x { position: absolute; right: 8px; border: 0; background: none; font-size: 18px; color: var(--ink-mute); cursor: pointer; line-height: 1; }
+.sc-dims { display: flex; gap: 8px; padding: 12px 20px 4px; flex-wrap: wrap; }
+.sc-dim { font-family: var(--font-roman); font-weight: 600; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); border: 1px solid var(--line); background: var(--white); padding: 8px 12px; cursor: pointer; transition: all .25s var(--ease); }
+.sc-dim.on { background: var(--red); color: #fff; border-color: var(--red); }
+.sc-layer-note { padding: 12px 20px 0; font-family: var(--font-roman); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-mute); }
+
+/* ── Result rows (spotify-style library rows) ── */
+.sc-rows { display: flex; flex-direction: column; }
+.sc-row { display: flex; gap: 14px; align-items: center; padding: 12px 20px; border-bottom: 1px solid var(--line); background: none; border-left: 0; border-right: 0; border-top: 0; cursor: pointer; width: 100%; text-align: left; }
+.sc-row-th { width: 54px; height: 54px; flex: none; overflow: hidden; background: var(--paper-2); }
+.sc-row-body { flex: 1; min-width: 0; }
+.sc-row-title { display: block; font-family: var(--font-roman); font-weight: 700; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; color: var(--ink); }
+.sc-row-sub { display: block; font-family: var(--font-serif); font-size: 14px; color: var(--ink-soft); margin-top: 3px; }
+.sc-row-sub .rods { color: var(--red); font-size: 13px; }
+
+/* ── Blackbook create row + pinned liked ── */
+.sc-create { display: flex; align-items: center; gap: 14px; padding: 14px 20px; border-bottom: 1px solid var(--line); background: none; border-left: 0; border-right: 0; border-top: 0; width: 100%; cursor: pointer; text-align: left; }
+.sc-create-plus { width: 54px; height: 54px; flex: none; background: var(--ink); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 30px; font-family: var(--font-roman); font-weight: 300; }
+.sc-create-label { font-family: var(--font-roman); font-weight: 700; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink); }
+.sc-create-label b { color: var(--red); }
+.sc-liked-th { background: linear-gradient(135deg, #7a6ff0, var(--red)); display: flex; align-items: center; justify-content: center; color: #fff; font-size: 20px; }
+
+/* ── Restaurant profile ── */
+.sc-hero { position: relative; height: 240px; }
+.sc-hero-tag { position: absolute; left: 16px; top: 14px; font-family: var(--font-roman); font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: rgba(255,255,255,.85); }
+.sc-prof-body { padding: 22px 20px 0; }
+.sc-prof-title { font-family: var(--font-serif); font-weight: 300; font-size: 34px; line-height: 1.02; margin-bottom: 6px; }
+.sc-prof-meta { font-family: var(--font-roman); font-size: 11px; letter-spacing: .06em; color: var(--ink-mute); line-height: 1.7; margin-bottom: 6px; }
+.sc-prof-rating { font-family: var(--font-roman); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-soft); display: flex; align-items: center; gap: 8px; }
+.sc-prof-rating .rods { font-family: var(--font-rods); font-size: 26px; color: var(--red); }
+
+/* ── 4 actions ── */
+.sc-actions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 20px; }
+.sc-action { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px 4px; border: 1px solid var(--line); background: var(--white); cursor: pointer; transition: all .25s var(--ease); }
+.sc-action span.ic { font-size: 20px; line-height: 1; }
+.sc-action span.lb { font-family: var(--font-roman); font-weight: 600; font-size: 9px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); }
+.sc-action.on { background: var(--red); border-color: var(--red); }
+.sc-action.on span.lb { color: #fff; }
+
+/* ── Dishes ── */
+.sc-sec-h { font-family: var(--font-roman); font-weight: 700; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--red); padding: 8px 20px 12px; }
+.sc-dishes { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 0 6px 20px; }
+.sc-dish { position: relative; aspect-ratio: 1; overflow: hidden; }
+.sc-dish-ov { position: absolute; inset: 0; display: flex; align-items: flex-end; padding: 12px; background: linear-gradient(0deg, rgba(20,18,16,.55), transparent 60%); }
+.sc-dish-ov span { font-family: var(--font-roman); font-weight: 700; font-size: 11px; letter-spacing: .04em; text-transform: uppercase; color: #fff; }
+.sc-dish-add { display: flex; align-items: center; justify-content: center; background: var(--paper-2); border: 1px dashed var(--ink-mute); cursor: pointer; flex-direction: column; gap: 6px; }
+.sc-dish-add span.p { font-size: 26px; color: var(--ink-mute); font-family: var(--font-roman); font-weight: 300; }
+.sc-dish-add span.t { font-family: var(--font-roman); font-size: 9px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-mute); }
+
+/* ── Profile screen ── */
+.sc-me { padding: 28px 20px; text-align: center; border-bottom: 1px solid var(--line); }
+.sc-me-av { width: 84px; height: 84px; border-radius: 50%; margin: 0 auto 14px; background: linear-gradient(135deg, var(--paper-2), var(--red)); }
+.sc-me-name { font-family: var(--font-serif); font-weight: 300; font-size: 30px; }
+.sc-me-user { font-family: var(--font-roman); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-mute); margin-top: 4px; }
+.sc-me-stats { display: flex; justify-content: center; gap: 34px; margin-top: 18px; }
+.sc-me-stat { display: flex; flex-direction: column; gap: 3px; }
+.sc-me-stat .n { font-family: var(--font-rods); font-size: 24px; color: var(--red); }
+.sc-me-stat .l { font-family: var(--font-roman); font-size: 9px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-mute); }
+
+/* ── Bottom nav ── */
+.sc-nav { display: flex; border-top: 1px solid var(--line); background: var(--paper); flex: none; }
+.sc-nav button { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 10px 0 12px; background: none; border: 0; cursor: pointer; }
+.sc-nav .ic { font-size: 19px; line-height: 1; color: var(--ink-mute); }
+.sc-nav .lb { font-family: var(--font-roman); font-weight: 600; font-size: 9px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-mute); }
+.sc-nav button.on .ic, .sc-nav button.on .lb { color: var(--red); }
+
+/* ── Toast ── */
+.sc-toast { position: absolute; left: 20px; right: 20px; bottom: 78px; z-index: 30; background: var(--ink); color: #fff; padding: 12px 16px; font-family: var(--font-roman); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; text-align: center; animation: sc-toast .3s var(--ease); }
+@keyframes sc-toast { from { transform: translateY(10px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* ── Sheet (save / create) ── */
+.sc-sheet-scrim { position: absolute; inset: 0; z-index: 40; background: rgba(20,18,16,.5); display: flex; align-items: flex-end; animation: sc-fade .3s var(--ease); }
+@keyframes sc-fade { from { opacity: 0; } to { opacity: 1; } }
+.sc-sheet { width: 100%; background: var(--paper); animation: sc-up .32s var(--ease); }
+@keyframes sc-up { from { transform: translateY(100%); } to { transform: none; } }
+.sc-sheet-h { font-family: var(--font-roman); font-weight: 700; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--red); padding: 20px 20px 6px; }
+.sc-sheet-sub { font-family: var(--font-serif); font-size: 15px; color: var(--ink-soft); padding: 0 20px 14px; }
+.sc-sheet-opt { display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; border-top: 1px solid var(--line); background: none; border-left: 0; border-right: 0; width: 100%; cursor: pointer; font-family: var(--font-roman); font-weight: 600; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; color: var(--ink); }
+.sc-sheet-opt .privacy { font-size: 9px; letter-spacing: .12em; color: var(--ink-mute); }
+.sc-sheet-cancel { padding: 16px; text-align: center; font-family: var(--font-roman); font-weight: 700; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--ink-mute); background: none; border: 0; border-top: 1px solid var(--line); width: 100%; cursor: pointer; }
+</style>
+</head>
+<body>
+
+<!-- Loading page — reproduces the reference exactly: red field, white
+     counting-rod mark, wide-tracked wordmark. Hidden once React mounts. -->
+<div id="sc-loading">
+  <div class="rods">108</div>
+  <div class="wm">Softchow</div>
+  <div class="url">softchow.app</div>
+  <div class="bar">Unpacking…</div>
+</div>
+
+<!-- Vendored locally so the app runs with no CDN dependency. -->
+<script src="vendor/react.js"></script>
+<script src="vendor/react-dom.js"></script>
+<script src="vendor/babel.js"></script>
+
+<script type="text/babel" src="app/data.js"></script>
+<script type="text/babel" src="app/ios-frame.jsx"></script>
+<script type="text/babel" src="app/screens.jsx"></script>
+<script type="text/babel" src="app/app.jsx"></script>
+</body>
+</html>
